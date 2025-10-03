@@ -6,6 +6,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.hiltquoteapp.domain.model.Quote
 
@@ -20,8 +21,8 @@ fun QuoteCard(quote: Quote) {
             modifier = Modifier.padding(16.dp)
         )
         Text(
-            text = "- ${quote.author}",
-            style = MaterialTheme.typography.bodyMedium,
+            text = quote.author.uppercase(),
+            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
         )
     }
